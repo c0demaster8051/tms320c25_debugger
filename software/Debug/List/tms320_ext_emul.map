@@ -1,0 +1,48 @@
+RAM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+rawData                                                                           0x0A00     168
+ram_segment                                                                       0x0AA8    4096
+c25_addr                                                                          0x1AA8       2
+c25_wradd                                                                         0x1AAA       2
+c25_wrdat                                                                         0x1AAC       2
+c25_datrd                                                                         0x1AAE       2
+c25_cycle                                                                         0x1AB0       4
+c25_dump_data                                                                     0x1AB4      64
+
+EEPROM Allocation [bytes]
+Variable                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+
+Register Allocation
+Variable                                                                          Register  Size
+------------------------------------------------------------------------------------------------
+file_ram                                                                          R3,R4        2
+file_len                                                                          R5,R6        2
+c25_run                                                                           R8           1
+c25_wait                                                                          R7           1
+c25_dump                                                                          R10          1
+c25_swap                                                                          R9           1
+c25_write                                                                         R12          1
+c25_break                                                                         R11          1
+c25_dumpret                                                                       R13,R14      2
+
+FLASH Allocation [words]
+Function                                                                          Address   Size
+------------------------------------------------------------------------------------------------
+uart_getc_timeout                                                                 0x00296     35
+send_kermit_ack                                                                   0x002B9     49
+kermit_receive                                                                    0x002EA    241
+ext_int3_isr                                                                      0x003DB    552
+bus_init                                                                          0x00603     61
+single_step                                                                       0x00640     12
+dumped_step                                                                       0x0064C     21
+c25_reset                                                                         0x00661    147
+main                                                                              0x006F4    599
+getchar                                                                           0x0094B     10
+putchar                                                                           0x00955     13
+put_usart_G100                                                                    0x00962     14
+_print_G100                                                                       0x00970    555
+printf                                                                            0x00B9B     38
+strlen                                                                            0x00BC1     12
+strlenf                                                                           0x00BCD     13

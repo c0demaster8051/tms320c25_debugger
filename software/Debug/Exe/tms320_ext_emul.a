@@ -1,0 +1,1945 @@
+;/*******************************************************
+;This program was created by the
+;CodeWizardAVR V3.12 Advanced
+;Automatic Program Generator
+;© Copyright 1998-2014 Pavel Haiduc, HP InfoTech s.r.l.
+;http://www.hpinfotech.com
+;
+;Project :
+;Version :
+;Date    : 25.05.2026
+;Author  :
+;Company :
+;Comments:
+;
+;
+;Chip type               : ATmega2560
+;Program type            : Application
+;AVR Core Clock frequency: 16,000000 MHz
+;Memory model            : Small
+;External RAM size       : 0
+;Data Stack size         : 2048
+;*******************************************************/
+;
+;#include <mega2560.h>
+;PCODE: $00000000 VOL: 0
+	#ifndef __SLEEP_DEFINED__
+;PCODE: $00000001 VOL: 0
+	#define __SLEEP_DEFINED__
+;PCODE: $00000002 VOL: 0
+	.EQU __se_bit=0x01
+;PCODE: $00000003 VOL: 0
+	.EQU __sm_mask=0x0E
+;PCODE: $00000004 VOL: 0
+	.EQU __sm_powerdown=0x04
+;PCODE: $00000005 VOL: 0
+	.EQU __sm_powersave=0x06
+;PCODE: $00000006 VOL: 0
+	.EQU __sm_standby=0x0C
+;PCODE: $00000007 VOL: 0
+	.EQU __sm_ext_standby=0x0E
+;PCODE: $00000008 VOL: 0
+	.EQU __sm_adc_noise_red=0x02
+;PCODE: $00000009 VOL: 0
+	.SET power_ctrl_reg=smcr
+;PCODE: $0000000A VOL: 0
+	#endif
+;PCODE: $0000000B VOL: 0
+;PCODE: $0000000C VOL: 0
+;#include <delay.h>
+;#include <stdio.h>
+;#include "BINARY.c"
+;/* C:\Users\Standart\Documents\dosbox\telemark\source\BINARY.BIN (26.06.2026 17:50:50)
+;   StartOffset(h): 00000000, EndOffset(h): 000000A7, Р”Р»РёРЅР°(h): 000000A8 */
+;
+;unsigned char rawData[168] = {
+;	0xFF, 0x80, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+;	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+;	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+;	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+;	0xD1, 0x00, 0x08, 0x00, 0x55, 0x89, 0xD8, 0x01,
+;	0x12, 0x34, 0x55, 0x90, 0x60, 0x90, 0x68, 0x80,
+;	0xFE, 0x80, 0x00, 0x30, 0x55, 0x90, 0x60, 0x80,
+;	0x36, 0xA0, 0x34, 0xA0, 0x35, 0xA0, 0x7F, 0x02,
+;	0xCA, 0x00, 0x48, 0xA0, 0x49, 0xA0, 0xCC, 0x01,
+;	0xFF, 0x80, 0x00, 0x15, 0x00, 0x00, 0x00, 0x00,
+;	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+;	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+;	0xF2, 0x80, 0x00, 0x52, 0x7F, 0x03, 0x70, 0xA0,
+;	0x72, 0xA0, 0xD0, 0x00, 0x80, 0x00, 0xD2, 0x00,
+;	0x80, 0x00, 0x72, 0x80, 0x3C, 0x80, 0xCF, 0xA0,
+;	0xCE, 0x14, 0x44, 0xA0, 0x45, 0x90, 0x55, 0x98,
+;	0xF1, 0xFA, 0x00, 0x47, 0x55, 0xE8, 0xFB, 0x89,
+;	0x00, 0x39, 0xFF, 0x80, 0x00, 0x4C, 0x55, 0xD8,
+;	0xFB, 0x89, 0x00, 0x39, 0x55, 0x8A, 0x55, 0x99,
+;	0x72, 0x80, 0x41, 0x90, 0x32, 0x90, 0x30, 0x80,
+;	0x7E, 0x03, 0xCE, 0x26, 0xCA, 0x00, 0xCE, 0x26
+;};
+
+	.DSEG
+;
+;int ram_segment[2048];
+;#include "kermit.c"
+;//#include <avr/io.h>
+;//#include <string.h>
+;// честно признаюсь, это навайбкодил, потому что лень
+;
+;#define MARK 0x01       // Символ SOH (Ctrl+A) - начало пакета Kermit
+;#define MAX_RAM 4096    // Максимальный размер ОЗУ для файла
+;char *file_ram=(char*)ram_segment;
+;int file_len = 0;
+;
+;// Ожидание байта с таймаутом (адаптируйте под ваш таймер/UART)
+;int uart_getc_timeout(void)
+; 0000 001E {
+
+	.CSEG
+;PCODE: $0000000D VOL: 0
+;PCODE: $0000000E VOL: 0
+;long timeout = 2000000; // Примерный программный таймаут
+;while (!(UCSR0A & (1 << RXC0)))
+;PCODE: $0000000F VOL: 0
+;PCODE: $00000010 VOL: 0
+;PCODE: $00000011 VOL: 0
+;PCODE: $00000012 VOL: 0
+;PCODE: $00000013 VOL: 0
+;PCODE: $00000014 VOL: 0
+;PCODE: $00000015 VOL: 0
+;PCODE: $00000016 VOL: 0
+;PCODE: $00000017 VOL: 0
+;	timeout -> Y+0
+;PCODE: $00000018 VOL: 0
+;PCODE: $00000019 VOL: 0
+;PCODE: $0000001A VOL: 0
+;PCODE: $0000001B VOL: 0
+;    {
+;    if (--timeout == 0) return -1;
+;PCODE: $0000001C VOL: 0
+;PCODE: $0000001D VOL: 0
+;PCODE: $0000001E VOL: 0
+;PCODE: $0000001F VOL: 0
+;PCODE: $00000020 VOL: 0
+;PCODE: $00000021 VOL: 0
+;PCODE: $00000022 VOL: 0
+;    }
+;PCODE: $00000023 VOL: 0
+;PCODE: $00000024 VOL: 0
+;PCODE: $00000025 VOL: 0
+;return UDR0;
+;PCODE: $00000026 VOL: 0
+;PCODE: $00000027 VOL: 0
+;PCODE: $00000028 VOL: 0
+;PCODE: $00000029 VOL: 0
+;}
+;PCODE: $0000002A VOL: 0
+;
+;
+;// Функция отправки правильного ACK-пакета с честной чексуммой
+;void send_kermit_ack(char seq)
+;{
+;PCODE: $0000002B VOL: 0
+;PCODE: $0000002C VOL: 0
+;char len_char = 3 + 32; // Длина = 3 (поля SEQ, TYPE, DATA) + смещение 32
+;char type = 'Y';           // 'Y' означает ACK
+;
+;// Считаем чексумму по стандарту Kermit:
+;// Суммируются все символы от LEN до конца данных (в ACK данных нет, только LEN, SEQ, TYPE)
+;int sum = len_char + seq + type;
+;
+;// Специфический алгоритм свертки Kermit для 1-байтовой чексуммы
+;int chk = (sum + ((sum & 0xC0) >> 6)) & 0x3F;
+;char chk_char = chk + 32;  // Переводим в печатный ASCII
+;
+;// Отправляем пакет в линию
+;putchar(MARK);
+;PCODE: $0000002D VOL: 0
+;PCODE: $0000002E VOL: 0
+;PCODE: $0000002F VOL: 0
+;	seq -> Y+7
+;	len_char -> R17
+;	type -> R16
+;	sum -> R18,R19
+;	chk -> R20,R21
+;	chk_char -> Y+6
+;PCODE: $00000030 VOL: 0
+;PCODE: $00000031 VOL: 0
+;PCODE: $00000032 VOL: 0
+;PCODE: $00000033 VOL: 0
+;PCODE: $00000034 VOL: 0
+;PCODE: $00000035 VOL: 0
+;PCODE: $00000036 VOL: 0
+;PCODE: $00000037 VOL: 0
+;PCODE: $00000038 VOL: 0
+;PCODE: $00000039 VOL: 0
+;PCODE: $0000003A VOL: 0
+;PCODE: $0000003B VOL: 0
+;PCODE: $0000003C VOL: 0
+;PCODE: $0000003D VOL: 0
+;PCODE: $0000003E VOL: 0
+;PCODE: $0000003F VOL: 0
+;PCODE: $00000040 VOL: 0
+;PCODE: $00000041 VOL: 0
+;PCODE: $00000042 VOL: 0
+;PCODE: $00000043 VOL: 0
+;PCODE: $00000044 VOL: 0
+;PCODE: $00000045 VOL: 0
+;PCODE: $00000046 VOL: 0
+;PCODE: $00000047 VOL: 0
+;PCODE: $00000048 VOL: 0
+;putchar(len_char);
+;PCODE: $00000049 VOL: 0
+;PCODE: $0000004A VOL: 0
+;putchar(seq);
+;PCODE: $0000004B VOL: 0
+;PCODE: $0000004C VOL: 0
+;putchar(type);
+;PCODE: $0000004D VOL: 0
+;PCODE: $0000004E VOL: 0
+;putchar(chk_char);
+;PCODE: $0000004F VOL: 0
+;PCODE: $00000050 VOL: 0
+;}
+;PCODE: $00000051 VOL: 0
+;PCODE: $00000052 VOL: 0
+;PCODE: $00000053 VOL: 0
+;PCODE: $00000054 VOL: 0
+;
+;
+;// Ультра-компактный приемник Kermit с поддержкой TeraTerm
+;char kermit_receive(void) {
+;PCODE: $00000055 VOL: 0
+;PCODE: $00000056 VOL: 0
+;char pkt[100];
+;int ch=MARK;
+;int len_char;
+;int len;
+;char i;
+;char b;
+;char seq;
+;char type;
+;char d_len;
+;char byte;
+;char init=0;
+;
+;file_len = 0;
+;PCODE: $00000057 VOL: 0
+;PCODE: $00000058 VOL: 0
+;PCODE: $00000059 VOL: 0
+;PCODE: $0000005A VOL: 0
+;	pkt -> Y+13
+;	ch -> R16,R17
+;	len_char -> R18,R19
+;	len -> R20,R21
+;	i -> Y+12
+;	b -> Y+11
+;	seq -> Y+10
+;	type -> Y+9
+;	d_len -> Y+8
+;	byte -> Y+7
+;	init -> Y+6
+;PCODE: $0000005B VOL: 0
+;PCODE: $0000005C VOL: 0
+;PCODE: $0000005D VOL: 0
+;
+;while (1)
+;PCODE: $0000005E VOL: 0
+;    {
+;    if(init) ch = uart_getc_timeout();
+;PCODE: $0000005F VOL: 0
+;PCODE: $00000060 VOL: 0
+;PCODE: $00000061 VOL: 0
+;PCODE: $00000062 VOL: 0
+;PCODE: $00000063 VOL: 0
+;    else init=1;
+;PCODE: $00000064 VOL: 0
+;PCODE: $00000065 VOL: 0
+;PCODE: $00000066 VOL: 0
+;PCODE: $00000067 VOL: 0
+;    if (ch == -1) return 0; // Выход по таймауту
+;PCODE: $00000068 VOL: 0
+;PCODE: $00000069 VOL: 0
+;PCODE: $0000006A VOL: 0
+;PCODE: $0000006B VOL: 0
+;PCODE: $0000006C VOL: 0
+;PCODE: $0000006D VOL: 0
+;PCODE: $0000006E VOL: 0
+;PCODE: $0000006F VOL: 0
+;    if (ch != MARK) continue;
+;PCODE: $00000070 VOL: 0
+;PCODE: $00000071 VOL: 0
+;PCODE: $00000072 VOL: 0
+;PCODE: $00000073 VOL: 0
+;PCODE: $00000074 VOL: 0
+;
+;    len_char = uart_getc_timeout();
+;PCODE: $00000075 VOL: 0
+;PCODE: $00000076 VOL: 0
+;PCODE: $00000077 VOL: 0
+;    if (len_char == -1) return 0;
+;PCODE: $00000078 VOL: 0
+;PCODE: $00000079 VOL: 0
+;PCODE: $0000007A VOL: 0
+;PCODE: $0000007B VOL: 0
+;PCODE: $0000007C VOL: 0
+;PCODE: $0000007D VOL: 0
+;PCODE: $0000007E VOL: 0
+;    len = len_char - 32;
+;PCODE: $0000007F VOL: 0
+;PCODE: $00000080 VOL: 0
+;PCODE: $00000081 VOL: 0
+;PCODE: $00000082 VOL: 0
+;
+;    // Защита от переполнения локального буфера пакета
+;    if (len > 95) len = 95;
+;PCODE: $00000083 VOL: 0
+;PCODE: $00000084 VOL: 0
+;PCODE: $00000085 VOL: 0
+;PCODE: $00000086 VOL: 0
+;PCODE: $00000087 VOL: 0
+;
+;    for (i = 0; i < len; i++)
+;PCODE: $00000088 VOL: 0
+;PCODE: $00000089 VOL: 0
+;PCODE: $0000008A VOL: 0
+;PCODE: $0000008B VOL: 0
+;PCODE: $0000008C VOL: 0
+;PCODE: $0000008D VOL: 0
+;PCODE: $0000008E VOL: 0
+;PCODE: $0000008F VOL: 0
+;PCODE: $00000090 VOL: 0
+;PCODE: $00000091 VOL: 0
+;PCODE: $00000092 VOL: 0
+;PCODE: $00000093 VOL: 0
+;PCODE: $00000094 VOL: 0
+;        {
+;        b = uart_getc_timeout();
+;PCODE: $00000095 VOL: 0
+;PCODE: $00000096 VOL: 0
+;        if (b == -1) return 0;
+;PCODE: $00000097 VOL: 0
+;PCODE: $00000098 VOL: 0
+;PCODE: $00000099 VOL: 0
+;PCODE: $0000009A VOL: 0
+;PCODE: $0000009B VOL: 0
+;PCODE: $0000009C VOL: 0
+;PCODE: $0000009D VOL: 0
+;PCODE: $0000009E VOL: 0
+;PCODE: $0000009F VOL: 0
+;PCODE: $000000A0 VOL: 0
+;        pkt[i] = b;
+;PCODE: $000000A1 VOL: 0
+;PCODE: $000000A2 VOL: 0
+;PCODE: $000000A3 VOL: 0
+;PCODE: $000000A4 VOL: 0
+;PCODE: $000000A5 VOL: 0
+;PCODE: $000000A6 VOL: 0
+;PCODE: $000000A7 VOL: 0
+;        };
+;PCODE: $000000A8 VOL: 0
+;PCODE: $000000A9 VOL: 0
+;PCODE: $000000AA VOL: 0
+;PCODE: $000000AB VOL: 0
+;PCODE: $000000AC VOL: 0
+;PCODE: $000000AD VOL: 0
+;
+;    seq = pkt[0];
+;PCODE: $000000AE VOL: 0
+;PCODE: $000000AF VOL: 0
+;    type = pkt[1];
+;PCODE: $000000B0 VOL: 0
+;PCODE: $000000B1 VOL: 0
+;    d_len = len - 3;
+;PCODE: $000000B2 VOL: 0
+;PCODE: $000000B3 VOL: 0
+;PCODE: $000000B4 VOL: 0
+;
+;    if (type == 'S')
+;PCODE: $000000B5 VOL: 0
+;PCODE: $000000B6 VOL: 0
+;PCODE: $000000B7 VOL: 0
+;        {
+;        // Инициализация связи — отвечаем правильным ACK
+;        send_kermit_ack(seq);
+;PCODE: $000000B8 VOL: 0
+;PCODE: $000000B9 VOL: 0
+;        }
+;    else if (type == 'D')
+;PCODE: $000000BA VOL: 0
+;PCODE: $000000BB VOL: 0
+;PCODE: $000000BC VOL: 0
+;PCODE: $000000BD VOL: 0
+;PCODE: $000000BE VOL: 0
+;        {
+;        // Данные файла — разэкранируем и пишем в ОЗУ
+;        for (i = 2; i < 2 + d_len; i++)
+;PCODE: $000000BF VOL: 0
+;PCODE: $000000C0 VOL: 0
+;PCODE: $000000C1 VOL: 0
+;PCODE: $000000C2 VOL: 0
+;PCODE: $000000C3 VOL: 0
+;PCODE: $000000C4 VOL: 0
+;PCODE: $000000C5 VOL: 0
+;PCODE: $000000C6 VOL: 0
+;PCODE: $000000C7 VOL: 0
+;PCODE: $000000C8 VOL: 0
+;PCODE: $000000C9 VOL: 0
+;PCODE: $000000CA VOL: 0
+;PCODE: $000000CB VOL: 0
+;PCODE: $000000CC VOL: 0
+;            {
+;            byte = pkt[i];
+;PCODE: $000000CD VOL: 0
+;PCODE: $000000CE VOL: 0
+;PCODE: $000000CF VOL: 0
+;PCODE: $000000D0 VOL: 0
+;PCODE: $000000D1 VOL: 0
+;PCODE: $000000D2 VOL: 0
+;            if (byte == '#')
+;PCODE: $000000D3 VOL: 0
+;PCODE: $000000D4 VOL: 0
+;PCODE: $000000D5 VOL: 0
+;                {
+;                i++;
+;PCODE: $000000D6 VOL: 0
+;PCODE: $000000D7 VOL: 0
+;PCODE: $000000D8 VOL: 0
+;                byte = pkt[i];
+;PCODE: $000000D9 VOL: 0
+;PCODE: $000000DA VOL: 0
+;PCODE: $000000DB VOL: 0
+;PCODE: $000000DC VOL: 0
+;PCODE: $000000DD VOL: 0
+;PCODE: $000000DE VOL: 0
+;                if (byte!='#') byte = byte ^ 0x40; // а тут нейронка сделала ошибку, исправил
+;PCODE: $000000DF VOL: 0
+;PCODE: $000000E0 VOL: 0
+;PCODE: $000000E1 VOL: 0
+;PCODE: $000000E2 VOL: 0
+;PCODE: $000000E3 VOL: 0
+;PCODE: $000000E4 VOL: 0
+;PCODE: $000000E5 VOL: 0
+;                // в логику они пока умеют не настолько хорошо
+;                };
+;PCODE: $000000E6 VOL: 0
+;PCODE: $000000E7 VOL: 0
+;            if (file_len < MAX_RAM)
+;PCODE: $000000E8 VOL: 0
+;PCODE: $000000E9 VOL: 0
+;PCODE: $000000EA VOL: 0
+;                {
+;                file_ram[(file_len++)^1] = byte;
+;PCODE: $000000EB VOL: 0
+;PCODE: $000000EC VOL: 0
+;PCODE: $000000ED VOL: 0
+;PCODE: $000000EE VOL: 0
+;PCODE: $000000EF VOL: 0
+;PCODE: $000000F0 VOL: 0
+;PCODE: $000000F1 VOL: 0
+;PCODE: $000000F2 VOL: 0
+;PCODE: $000000F3 VOL: 0
+;                }
+;            else
+;PCODE: $000000F4 VOL: 0
+;PCODE: $000000F5 VOL: 0
+;                {
+;                return 0; // Переполнение RAM
+;PCODE: $000000F6 VOL: 0
+;PCODE: $000000F7 VOL: 0
+;PCODE: $000000F8 VOL: 0
+;PCODE: $000000F9 VOL: 0
+;                };
+;PCODE: $000000FA VOL: 0
+;            };
+;PCODE: $000000FB VOL: 0
+;PCODE: $000000FC VOL: 0
+;PCODE: $000000FD VOL: 0
+;PCODE: $000000FE VOL: 0
+;PCODE: $000000FF VOL: 0
+;PCODE: $00000100 VOL: 0
+;        send_kermit_ack(seq); // Подтверждаем блок данных
+;PCODE: $00000101 VOL: 0
+;PCODE: $00000102 VOL: 0
+;        }
+;    else if (type == 'Z')
+;PCODE: $00000103 VOL: 0
+;PCODE: $00000104 VOL: 0
+;PCODE: $00000105 VOL: 0
+;PCODE: $00000106 VOL: 0
+;PCODE: $00000107 VOL: 0
+;        {
+;        // Конец файла (EOF) — TeraTerm ждет этот ACK больше всего!
+;        send_kermit_ack(seq);
+;PCODE: $00000108 VOL: 0
+;PCODE: $00000109 VOL: 0
+;        // Не выходим сразу, так как следом пойдет пакет 'B'
+;        }
+;    else if (type == 'B')
+;PCODE: $0000010A VOL: 0
+;PCODE: $0000010B VOL: 0
+;PCODE: $0000010C VOL: 0
+;PCODE: $0000010D VOL: 0
+;PCODE: $0000010E VOL: 0
+;        {
+;        // Конец сессии передачи (Break)
+;        send_kermit_ack(seq); // Отвечаем ACK на 'B'
+;PCODE: $0000010F VOL: 0
+;PCODE: $00000110 VOL: 0
+;        return 1; // Все пакеты приняты, Tera Term успешно закроет окно!
+;PCODE: $00000111 VOL: 0
+;PCODE: $00000112 VOL: 0
+;PCODE: $00000113 VOL: 0
+;PCODE: $00000114 VOL: 0
+;        }
+;    else
+;PCODE: $00000115 VOL: 0
+;        {
+;        // На любой другой неизвестный пакет (например, 'A' - атрибуты) тоже отвечаем ACK
+;        send_kermit_ack(seq);
+;PCODE: $00000116 VOL: 0
+;PCODE: $00000117 VOL: 0
+;        };
+;PCODE: $00000118 VOL: 0
+;PCODE: $00000119 VOL: 0
+;PCODE: $0000011A VOL: 0
+;PCODE: $0000011B VOL: 0
+;    };
+;PCODE: $0000011C VOL: 0
+;PCODE: $0000011D VOL: 0
+;}
+;PCODE: $0000011E VOL: 0
+;PCODE: $0000011F VOL: 0
+;PCODE: $00000120 VOL: 0
+;PCODE: $00000121 VOL: 0
+;
+;char c25_run=0; // признак непрерывного исполнения прерывания
+;char c25_wait=0; // признак, что прерывание остановило работу процессора
+;char c25_dump=0; // признак, что мы в шаговом режиме и процу поднято прерывание
+;char c25_swap=0; // признак что мы переключились на альтернативную память
+;char c25_write=0; // признак что произошла запись, информация об этом в wradd и wrdat
+;char c25_break=0;
+;
+;int c25_dumpret=0xFFFF;
+;int c25_addr=0;
+;int c25_wradd=0;
+;int c25_wrdat=0;
+;int c25_datrd=0;
+;
+;long c25_cycle=0;
+;
+;flash int c25_dump_prog[64] = {
+;	0xFF80, 0xFF27, 0x0000, 0x0000,
+;	0x0000, 0x0000, 0x787F, 0x797E,
+;	0xC9FF, 0x6800, 0x6001, 0x7002,
+;	0x7103, 0x7204, 0x7305, 0x7406,
+;	0x7507, 0x7608, 0x7709, 0xFD0A,
+;	0x007F, 0xFD0B, 0x007E, 0x5588,
+;	0xD000, 0xFF90, 0xCB07, 0x7AA0,
+;	0x5590, 0xCB07, 0x5490, 0xD000,
+;	0xFF82, 0x3080, 0xC800, 0x517E,
+;	0x507F, 0xFF80, 0xFF3E, 0xC800,
+;	0xCA04, 0x6004, 0xCE00, 0xD001,
+;	0x0000, 0xCE1C, 0xFF80, 0xFF06,
+;	0x0000, 0x0000, 0x0000, 0x0000,
+;	0x0000, 0x0000, 0x0000, 0x0000,
+;	0x0000, 0x0000, 0x0000, 0x0000,
+;	0x0000, 0x0000, 0xCE00, 0xCE26
+;};
+;int c25_dump_data[32];
+;
+;
+;// External Interrupt 3 service routine
+;interrupt [EXT_INT3] void ext_int3_isr(void)
+; 0000 0046 {
+;PCODE: $00000122 VOL: 0
+;PCODE: $00000123 VOL: 0
+; 0000 0047 int temp_word;
+; 0000 0048 // адрес на шине
+; 0000 0049 c25_addr=PINA&0x00FF;
+;PCODE: $00000124 VOL: 0
+;PCODE: $00000125 VOL: 0
+;	temp_word -> R16,R17
+;PCODE: $00000126 VOL: 0
+;PCODE: $00000127 VOL: 0
+;PCODE: $00000128 VOL: 0
+;PCODE: $00000129 VOL: 0
+; 0000 004A c25_addr|=PINC<<8;
+;PCODE: $0000012A VOL: 0
+;PCODE: $0000012B VOL: 0
+;PCODE: $0000012C VOL: 0
+;PCODE: $0000012D VOL: 0
+;PCODE: $0000012E VOL: 0
+; 0000 004B if(c25_dump)
+;PCODE: $0000012F VOL: 0
+;PCODE: $00000130 VOL: 0
+; 0000 004C     {
+; 0000 004D     c25_run=0;
+;PCODE: $00000131 VOL: 0
+; 0000 004E     if(c25_addr==0x0006)
+;PCODE: $00000132 VOL: 0
+;PCODE: $00000133 VOL: 0
+;PCODE: $00000134 VOL: 0
+; 0000 004F         {
+; 0000 0050         // проц прыгнул на вектор прерывания
+; 0000 0051         PORTB.3=1; // снимаем сигнал прерывания
+;PCODE: $00000135 VOL: 0
+;PCODE: $00000136 VOL: 0
+; 0000 0052         c25_swap=1; // подменяем память
+;PCODE: $00000137 VOL: 0
+;PCODE: $00000138 VOL: 0
+; 0000 0053         };
+;PCODE: $00000139 VOL: 0
+; 0000 0054     if(c25_addr==c25_dumpret && c25_swap==0)
+;PCODE: $0000013A VOL: 0
+;PCODE: $0000013B VOL: 0
+;PCODE: $0000013C VOL: 0
+;PCODE: $0000013D VOL: 0
+;PCODE: $0000013E VOL: 0
+;PCODE: $0000013F VOL: 0
+;PCODE: $00000140 VOL: 0
+;PCODE: $00000141 VOL: 0
+;PCODE: $00000142 VOL: 0
+; 0000 0055         {
+; 0000 0056         // проц читает первую инструкцию по адресу возврата
+; 0000 0057         c25_dump=0;
+;PCODE: $00000143 VOL: 0
+; 0000 0058         ++c25_cycle;
+;PCODE: $00000144 VOL: 0
+;PCODE: $00000145 VOL: 0
+;PCODE: $00000146 VOL: 0
+;PCODE: $00000147 VOL: 0
+; 0000 0059         };
+;PCODE: $00000148 VOL: 0
+; 0000 005A     };
+;PCODE: $00000149 VOL: 0
+; 0000 005B if(c25_swap)
+;PCODE: $0000014A VOL: 0
+;PCODE: $0000014B VOL: 0
+; 0000 005C     {
+; 0000 005D     if(PINL&0x80) // проц читает данные
+;PCODE: $0000014C VOL: 0
+;PCODE: $0000014D VOL: 0
+;PCODE: $0000014E VOL: 0
+; 0000 005E         {
+; 0000 005F         PORTB.0=0;
+;PCODE: $0000014F VOL: 0
+;PCODE: $00000150 VOL: 0
+; 0000 0060         if((c25_addr&0x00FF)<0x80) temp_word=c25_dump_prog[c25_addr&0x00FF];
+;PCODE: $00000151 VOL: 0
+;PCODE: $00000152 VOL: 0
+;PCODE: $00000153 VOL: 0
+;PCODE: $00000154 VOL: 0
+;PCODE: $00000155 VOL: 0
+;PCODE: $00000156 VOL: 0
+;PCODE: $00000157 VOL: 0
+;PCODE: $00000158 VOL: 0
+;PCODE: $00000159 VOL: 0
+;PCODE: $0000015A VOL: 0
+;PCODE: $0000015B VOL: 0
+; 0000 0061         else temp_word=c25_dump_data[c25_addr&0x001F];
+;PCODE: $0000015C VOL: 0
+;PCODE: $0000015D VOL: 0
+;PCODE: $0000015E VOL: 0
+;PCODE: $0000015F VOL: 0
+;PCODE: $00000160 VOL: 0
+;PCODE: $00000161 VOL: 0
+;PCODE: $00000162 VOL: 0
+;PCODE: $00000163 VOL: 0
+; 0000 0062         PORTK=temp_word&0x00FF;
+;PCODE: $00000164 VOL: 0
+;PCODE: $00000165 VOL: 0
+;PCODE: $00000166 VOL: 0
+;PCODE: $00000167 VOL: 0
+; 0000 0063         DDRK=0xFF;
+;PCODE: $00000168 VOL: 0
+;PCODE: $00000169 VOL: 0
+; 0000 0064         PORTF=(temp_word>>8)&0x00FF;
+;PCODE: $0000016A VOL: 0
+;PCODE: $0000016B VOL: 0
+;PCODE: $0000016C VOL: 0
+;PCODE: $0000016D VOL: 0
+; 0000 0065         DDRF=0xFF;
+;PCODE: $0000016E VOL: 0
+;PCODE: $0000016F VOL: 0
+; 0000 0066         PORTB.1=0;
+;PCODE: $00000170 VOL: 0
+;PCODE: $00000171 VOL: 0
+; 0000 0067         //c25_datrd=temp_word;
+; 0000 0068         if(c25_addr==0xFF3F)
+;PCODE: $00000172 VOL: 0
+;PCODE: $00000173 VOL: 0
+;PCODE: $00000174 VOL: 0
+; 0000 0069             {
+; 0000 006A             c25_dumpret=c25_dump_data[16]; // адрес возврата с вершины стека, по нему будем определять момент перехода в ...
+;PCODE: $00000175 VOL: 0
+;PCODE: $00000176 VOL: 0
+;PCODE: $00000177 VOL: 0
+; 0000 006B             c25_swap=0;
+;PCODE: $00000178 VOL: 0
+; 0000 006C             printf("ACC=%04X%04X ST0=%04X ST1=%04X PC=%04X\xa\xd", c25_dump_data[0], c25_dump_data[1], c25_dump_data[10] ...
+;PCODE: $00000179 VOL: 0
+;PCODE: $0000017A VOL: 0
+;PCODE: $0000017B VOL: 0
+;PCODE: $0000017C VOL: 0
+;PCODE: $0000017D VOL: 0
+;PCODE: $0000017E VOL: 0
+;PCODE: $0000017F VOL: 0
+;PCODE: $00000180 VOL: 0
+;PCODE: $00000181 VOL: 0
+;PCODE: $00000182 VOL: 0
+;PCODE: $00000183 VOL: 0
+;PCODE: $00000184 VOL: 0
+;PCODE: $00000185 VOL: 0
+;PCODE: $00000186 VOL: 0
+;PCODE: $00000187 VOL: 0
+;PCODE: $00000188 VOL: 0
+;PCODE: $00000189 VOL: 0
+;PCODE: $0000018A VOL: 0
+;PCODE: $0000018B VOL: 0
+;PCODE: $0000018C VOL: 0
+;PCODE: $0000018D VOL: 0
+;PCODE: $0000018E VOL: 0
+;PCODE: $0000018F VOL: 0
+;PCODE: $00000190 VOL: 0
+;PCODE: $00000191 VOL: 0
+;PCODE: $00000192 VOL: 0
+; 0000 006D             printf("AR0=%04X AR1=%04X AR2=%04X AR3=%04X\xa\xd", c25_dump_data[2], c25_dump_data[3], c25_dump_data[4], c2 ...
+;PCODE: $00000193 VOL: 0
+;PCODE: $00000194 VOL: 0
+;PCODE: $00000195 VOL: 0
+;PCODE: $00000196 VOL: 0
+;PCODE: $00000197 VOL: 0
+;PCODE: $00000198 VOL: 0
+;PCODE: $00000199 VOL: 0
+;PCODE: $0000019A VOL: 0
+;PCODE: $0000019B VOL: 0
+;PCODE: $0000019C VOL: 0
+;PCODE: $0000019D VOL: 0
+;PCODE: $0000019E VOL: 0
+;PCODE: $0000019F VOL: 0
+;PCODE: $000001A0 VOL: 0
+;PCODE: $000001A1 VOL: 0
+;PCODE: $000001A2 VOL: 0
+;PCODE: $000001A3 VOL: 0
+;PCODE: $000001A4 VOL: 0
+;PCODE: $000001A5 VOL: 0
+;PCODE: $000001A6 VOL: 0
+;PCODE: $000001A7 VOL: 0
+;PCODE: $000001A8 VOL: 0
+;PCODE: $000001A9 VOL: 0
+; 0000 006E             printf("AR4=%04X AR5=%04X AR6=%04X AR7=%04X\xa\xd", c25_dump_data[6], c25_dump_data[7], c25_dump_data[8], c2 ...
+;PCODE: $000001AA VOL: 0
+;PCODE: $000001AB VOL: 0
+;PCODE: $000001AC VOL: 0
+;PCODE: $000001AD VOL: 0
+;PCODE: $000001AE VOL: 0
+;PCODE: $000001AF VOL: 0
+;PCODE: $000001B0 VOL: 0
+;PCODE: $000001B1 VOL: 0
+;PCODE: $000001B2 VOL: 0
+;PCODE: $000001B3 VOL: 0
+;PCODE: $000001B4 VOL: 0
+;PCODE: $000001B5 VOL: 0
+;PCODE: $000001B6 VOL: 0
+;PCODE: $000001B7 VOL: 0
+;PCODE: $000001B8 VOL: 0
+;PCODE: $000001B9 VOL: 0
+;PCODE: $000001BA VOL: 0
+;PCODE: $000001BB VOL: 0
+;PCODE: $000001BC VOL: 0
+;PCODE: $000001BD VOL: 0
+;PCODE: $000001BE VOL: 0
+;PCODE: $000001BF VOL: 0
+;PCODE: $000001C0 VOL: 0
+; 0000 006F             printf("ST0=%04X ST1=%04X ST2=%04X ST3=%04X\xa\xd", c25_dump_data[17], c25_dump_data[18], c25_dump_data[19], ...
+;PCODE: $000001C1 VOL: 0
+;PCODE: $000001C2 VOL: 0
+;PCODE: $000001C3 VOL: 0
+;PCODE: $000001C4 VOL: 0
+;PCODE: $000001C5 VOL: 0
+;PCODE: $000001C6 VOL: 0
+;PCODE: $000001C7 VOL: 0
+;PCODE: $000001C8 VOL: 0
+;PCODE: $000001C9 VOL: 0
+;PCODE: $000001CA VOL: 0
+;PCODE: $000001CB VOL: 0
+;PCODE: $000001CC VOL: 0
+;PCODE: $000001CD VOL: 0
+;PCODE: $000001CE VOL: 0
+;PCODE: $000001CF VOL: 0
+;PCODE: $000001D0 VOL: 0
+;PCODE: $000001D1 VOL: 0
+;PCODE: $000001D2 VOL: 0
+;PCODE: $000001D3 VOL: 0
+;PCODE: $000001D4 VOL: 0
+;PCODE: $000001D5 VOL: 0
+;PCODE: $000001D6 VOL: 0
+;PCODE: $000001D7 VOL: 0
+; 0000 0070             printf("ST4=%04X ST5=%04X ST6=%04X\xa\xd", c25_dump_data[21], c25_dump_data[22], c25_dump_data[23]);
+;PCODE: $000001D8 VOL: 0
+;PCODE: $000001D9 VOL: 0
+;PCODE: $000001DA VOL: 0
+;PCODE: $000001DB VOL: 0
+;PCODE: $000001DC VOL: 0
+;PCODE: $000001DD VOL: 0
+;PCODE: $000001DE VOL: 0
+;PCODE: $000001DF VOL: 0
+;PCODE: $000001E0 VOL: 0
+;PCODE: $000001E1 VOL: 0
+;PCODE: $000001E2 VOL: 0
+;PCODE: $000001E3 VOL: 0
+;PCODE: $000001E4 VOL: 0
+;PCODE: $000001E5 VOL: 0
+;PCODE: $000001E6 VOL: 0
+;PCODE: $000001E7 VOL: 0
+;PCODE: $000001E8 VOL: 0
+;PCODE: $000001E9 VOL: 0
+;PCODE: $000001EA VOL: 0
+; 0000 0071             };
+;PCODE: $000001EB VOL: 0
+; 0000 0072         }
+; 0000 0073     else // проц выдаёт данные
+;PCODE: $000001EC VOL: 0
+;PCODE: $000001ED VOL: 0
+; 0000 0074         {
+; 0000 0075         PORTB.0=1;
+;PCODE: $000001EE VOL: 0
+;PCODE: $000001EF VOL: 0
+; 0000 0076         DDRK=0x00;
+;PCODE: $000001F0 VOL: 0
+;PCODE: $000001F1 VOL: 0
+; 0000 0077         PORTK=0xFF;
+;PCODE: $000001F2 VOL: 0
+;PCODE: $000001F3 VOL: 0
+; 0000 0078         DDRF=0x00;
+;PCODE: $000001F4 VOL: 0
+;PCODE: $000001F5 VOL: 0
+; 0000 0079         PORTF=0xFF;
+;PCODE: $000001F6 VOL: 0
+;PCODE: $000001F7 VOL: 0
+; 0000 007A         PORTB.1=0;
+;PCODE: $000001F8 VOL: 0
+;PCODE: $000001F9 VOL: 0
+; 0000 007B         delay_us(1);
+;PCODE: $000001FA VOL: 0
+; 0000 007C         temp_word=PINK&0x00FF;
+;PCODE: $000001FB VOL: 0
+;PCODE: $000001FC VOL: 0
+;PCODE: $000001FD VOL: 0
+;PCODE: $000001FE VOL: 0
+; 0000 007D         temp_word|=((int)PINF<<8)&0xFF00;
+;PCODE: $000001FF VOL: 0
+;PCODE: $00000200 VOL: 0
+;PCODE: $00000201 VOL: 0
+;PCODE: $00000202 VOL: 0
+; 0000 007E         c25_dump_data[c25_addr&0x001F]=temp_word;
+;PCODE: $00000203 VOL: 0
+;PCODE: $00000204 VOL: 0
+;PCODE: $00000205 VOL: 0
+;PCODE: $00000206 VOL: 0
+;PCODE: $00000207 VOL: 0
+;PCODE: $00000208 VOL: 0
+; 0000 007F         //c25_wrdat=temp_word;
+; 0000 0080         };
+;PCODE: $00000209 VOL: 0
+; 0000 0081     }
+; 0000 0082 else
+;PCODE: $0000020A VOL: 0
+;PCODE: $0000020B VOL: 0
+; 0000 0083     {
+; 0000 0084     // выбор направления данных
+; 0000 0085     if(PINL&0x80) // проц читает данные
+;PCODE: $0000020C VOL: 0
+;PCODE: $0000020D VOL: 0
+;PCODE: $0000020E VOL: 0
+; 0000 0086         {
+; 0000 0087         PORTB.0=0;
+;PCODE: $0000020F VOL: 0
+;PCODE: $00000210 VOL: 0
+; 0000 0088         temp_word=ram_segment[c25_addr&0x07FF];
+;PCODE: $00000211 VOL: 0
+;PCODE: $00000212 VOL: 0
+;PCODE: $00000213 VOL: 0
+;PCODE: $00000214 VOL: 0
+;PCODE: $00000215 VOL: 0
+;PCODE: $00000216 VOL: 0
+; 0000 0089         PORTK=temp_word&0x00FF;
+;PCODE: $00000217 VOL: 0
+;PCODE: $00000218 VOL: 0
+;PCODE: $00000219 VOL: 0
+; 0000 008A         DDRK=0xFF;
+;PCODE: $0000021A VOL: 0
+;PCODE: $0000021B VOL: 0
+; 0000 008B         PORTF=(temp_word>>8)&0x00FF;
+;PCODE: $0000021C VOL: 0
+;PCODE: $0000021D VOL: 0
+;PCODE: $0000021E VOL: 0
+;PCODE: $0000021F VOL: 0
+; 0000 008C         DDRF=0xFF;
+;PCODE: $00000220 VOL: 0
+;PCODE: $00000221 VOL: 0
+; 0000 008D         PORTB.1=0;
+;PCODE: $00000222 VOL: 0
+;PCODE: $00000223 VOL: 0
+; 0000 008E         c25_datrd=temp_word;
+;PCODE: $00000224 VOL: 0
+;PCODE: $00000225 VOL: 0
+; 0000 008F         }
+; 0000 0090     else // проц выдаёт данные
+;PCODE: $00000226 VOL: 0
+;PCODE: $00000227 VOL: 0
+; 0000 0091         {
+; 0000 0092         PORTB.0=1;
+;PCODE: $00000228 VOL: 0
+;PCODE: $00000229 VOL: 0
+; 0000 0093         DDRK=0x00;
+;PCODE: $0000022A VOL: 0
+;PCODE: $0000022B VOL: 0
+; 0000 0094         PORTK=0xFF;
+;PCODE: $0000022C VOL: 0
+;PCODE: $0000022D VOL: 0
+; 0000 0095         DDRF=0x00;
+;PCODE: $0000022E VOL: 0
+;PCODE: $0000022F VOL: 0
+; 0000 0096         PORTF=0xFF;
+;PCODE: $00000230 VOL: 0
+;PCODE: $00000231 VOL: 0
+; 0000 0097         PORTB.1=0;
+;PCODE: $00000232 VOL: 0
+;PCODE: $00000233 VOL: 0
+; 0000 0098         delay_us(1);
+;PCODE: $00000234 VOL: 0
+; 0000 0099         temp_word=PINK&0x00FF;
+;PCODE: $00000235 VOL: 0
+;PCODE: $00000236 VOL: 0
+;PCODE: $00000237 VOL: 0
+;PCODE: $00000238 VOL: 0
+; 0000 009A         temp_word|=((int)PINF<<8)&0xFF00;
+;PCODE: $00000239 VOL: 0
+;PCODE: $0000023A VOL: 0
+;PCODE: $0000023B VOL: 0
+;PCODE: $0000023C VOL: 0
+; 0000 009B         ram_segment[c25_addr&0x07FF]=temp_word;
+;PCODE: $0000023D VOL: 0
+;PCODE: $0000023E VOL: 0
+;PCODE: $0000023F VOL: 0
+;PCODE: $00000240 VOL: 0
+;PCODE: $00000241 VOL: 0
+;PCODE: $00000242 VOL: 0
+; 0000 009C         c25_wrdat=temp_word;
+;PCODE: $00000243 VOL: 0
+;PCODE: $00000244 VOL: 0
+; 0000 009D         c25_write=1;
+;PCODE: $00000245 VOL: 0
+;PCODE: $00000246 VOL: 0
+; 0000 009E         c25_wradd=c25_addr;
+;PCODE: $00000247 VOL: 0
+;PCODE: $00000248 VOL: 0
+; 0000 009F         // костылик
+; 0000 00A0         if(c25_wradd==0xFE && c25_wrdat&0x8000)
+;PCODE: $00000249 VOL: 0
+;PCODE: $0000024A VOL: 0
+;PCODE: $0000024B VOL: 0
+;PCODE: $0000024C VOL: 0
+;PCODE: $0000024D VOL: 0
+;PCODE: $0000024E VOL: 0
+;PCODE: $0000024F VOL: 0
+;PCODE: $00000250 VOL: 0
+;PCODE: $00000251 VOL: 0
+;PCODE: $00000252 VOL: 0
+;PCODE: $00000253 VOL: 0
+; 0000 00A1             {
+; 0000 00A2             c25_break=1;
+;PCODE: $00000254 VOL: 0
+;PCODE: $00000255 VOL: 0
+; 0000 00A3             c25_run=0;
+;PCODE: $00000256 VOL: 0
+; 0000 00A4             };
+;PCODE: $00000257 VOL: 0
+; 0000 00A5         };
+;PCODE: $00000258 VOL: 0
+; 0000 00A6     };
+;PCODE: $00000259 VOL: 0
+; 0000 00A7 if(c25_dump || c25_run)
+;PCODE: $0000025A VOL: 0
+;PCODE: $0000025B VOL: 0
+;PCODE: $0000025C VOL: 0
+;PCODE: $0000025D VOL: 0
+;PCODE: $0000025E VOL: 0
+;PCODE: $0000025F VOL: 0
+; 0000 00A8     {
+; 0000 00A9     PORTB.1=1;
+;PCODE: $00000260 VOL: 0
+;PCODE: $00000261 VOL: 0
+; 0000 00AA     return;
+;PCODE: $00000262 VOL: 0
+;PCODE: $00000263 VOL: 0
+;PCODE: $00000264 VOL: 0
+; 0000 00AB     }
+; 0000 00AC else
+;PCODE: $00000265 VOL: 0
+; 0000 00AD     {
+; 0000 00AE     c25_wait=1; // ставим флаг остановки
+;PCODE: $00000266 VOL: 0
+;PCODE: $00000267 VOL: 0
+; 0000 00AF     EIMSK&=~(1<<INT3); // выключаем прерывание
+;PCODE: $00000268 VOL: 0
+;PCODE: $00000269 VOL: 0
+; 0000 00B0     };
+;PCODE: $0000026A VOL: 0
+; 0000 00B1 }
+;PCODE: $0000026B VOL: 0
+;PCODE: $0000026C VOL: 0
+;PCODE: $0000026D VOL: 0
+;PCODE: $0000026E VOL: 0
+;
+;
+;
+;void bus_init(void)
+; 0000 00B6 {
+;PCODE: $0000026F VOL: 0
+;PCODE: $00000270 VOL: 0
+; 0000 00B7 // Порты контроля шины и проца
+; 0000 00B8 PORTB=0x0A;
+;PCODE: $00000271 VOL: 0
+;PCODE: $00000272 VOL: 0
+; 0000 00B9 DDRB=0x0F;
+;PCODE: $00000273 VOL: 0
+;PCODE: $00000274 VOL: 0
+; 0000 00BA // выход таймера
+; 0000 00BB DDRL|=(1<<DDL3);
+;PCODE: $00000275 VOL: 0
+;PCODE: $00000276 VOL: 0
+;PCODE: $00000277 VOL: 0
+; 0000 00BC // настраиваем OC5A на выход 8 МГц для тактирования проца
+; 0000 00BD TCCR5A=(0<<COM5A1) | (1<<COM5A0) | (0<<COM5B1) | (0<<COM5B0) | (0<<COM5C1) | (0<<COM5C0) | (0<<WGM51) | (0<<WGM50);
+;PCODE: $00000278 VOL: 0
+;PCODE: $00000279 VOL: 0
+; 0000 00BE TCCR5B=(0<<ICNC5) | (0<<ICES5) | (0<<WGM53) | (1<<WGM52) | (0<<CS52) | (0<<CS51) | (1<<CS50);
+;PCODE: $0000027A VOL: 0
+;PCODE: $0000027B VOL: 0
+; 0000 00BF TCNT5H=0xFF;
+;PCODE: $0000027C VOL: 0
+;PCODE: $0000027D VOL: 0
+; 0000 00C0 TCNT5L=0xF0;
+;PCODE: $0000027E VOL: 0
+;PCODE: $0000027F VOL: 0
+; 0000 00C1 ICR5H=0x00;
+;PCODE: $00000280 VOL: 0
+;PCODE: $00000281 VOL: 0
+; 0000 00C2 ICR5L=0x00;
+;PCODE: $00000282 VOL: 0
+;PCODE: $00000283 VOL: 0
+; 0000 00C3 OCR5AH=0x00;
+;PCODE: $00000284 VOL: 0
+;PCODE: $00000285 VOL: 0
+; 0000 00C4 OCR5AL=0x00;
+;PCODE: $00000286 VOL: 0
+;PCODE: $00000287 VOL: 0
+; 0000 00C5 OCR5BH=0x00;
+;PCODE: $00000288 VOL: 0
+;PCODE: $00000289 VOL: 0
+; 0000 00C6 OCR5BL=0x00;
+;PCODE: $0000028A VOL: 0
+;PCODE: $0000028B VOL: 0
+; 0000 00C7 OCR5CH=0x00;
+;PCODE: $0000028C VOL: 0
+;PCODE: $0000028D VOL: 0
+; 0000 00C8 OCR5CL=0x00;
+;PCODE: $0000028E VOL: 0
+;PCODE: $0000028F VOL: 0
+; 0000 00C9 // включаем прерывание INT3 по низкому уровню
+; 0000 00CA EICRA=(0<<ISC31) | (0<<ISC30) | (0<<ISC21) | (0<<ISC20) | (0<<ISC11) | (0<<ISC10) | (0<<ISC01) | (0<<ISC00);
+;PCODE: $00000290 VOL: 0
+;PCODE: $00000291 VOL: 0
+; 0000 00CB EICRB=(0<<ISC71) | (0<<ISC70) | (0<<ISC61) | (0<<ISC60) | (0<<ISC51) | (0<<ISC50) | (0<<ISC41) | (0<<ISC40);
+;PCODE: $00000292 VOL: 0
+;PCODE: $00000293 VOL: 0
+; 0000 00CC EIMSK=(0<<INT7) | (0<<INT6) | (0<<INT5) | (0<<INT4) | (1<<INT3) | (0<<INT2) | (0<<INT1) | (0<<INT0);
+;PCODE: $00000294 VOL: 0
+;PCODE: $00000295 VOL: 0
+; 0000 00CD EIFR=(0<<INTF7) | (0<<INTF6) | (0<<INTF5) | (0<<INTF4) | (1<<INTF3) | (0<<INTF2) | (0<<INTF1) | (0<<INTF0);
+;PCODE: $00000296 VOL: 0
+;PCODE: $00000297 VOL: 0
+; 0000 00CE // Communication Parameters: 8 Data, 1 Stop, No Parity
+; 0000 00CF // USART0 Receiver: On
+; 0000 00D0 // USART0 Transmitter: On
+; 0000 00D1 // USART0 Mode: Asynchronous
+; 0000 00D2 // USART0 Baud Rate: 57600 (Double Speed Mode)
+; 0000 00D3 UCSR0A=(0<<RXC0) | (0<<TXC0) | (0<<UDRE0) | (0<<FE0) | (0<<DOR0) | (0<<UPE0) | (1<<U2X0) | (0<<MPCM0);
+;PCODE: $00000298 VOL: 0
+;PCODE: $00000299 VOL: 0
+; 0000 00D4 UCSR0B=(0<<RXCIE0) | (0<<TXCIE0) | (0<<UDRIE0) | (1<<RXEN0) | (1<<TXEN0) | (0<<UCSZ02) | (0<<RXB80) | (0<<TXB80);
+;PCODE: $0000029A VOL: 0
+;PCODE: $0000029B VOL: 0
+; 0000 00D5 UCSR0C=(0<<UMSEL01) | (0<<UMSEL00) | (0<<UPM01) | (0<<UPM00) | (0<<USBS0) | (1<<UCSZ01) | (1<<UCSZ00) | (0<<UCPOL0);
+;PCODE: $0000029C VOL: 0
+;PCODE: $0000029D VOL: 0
+; 0000 00D6 UBRR0H=0x00;
+;PCODE: $0000029E VOL: 0
+;PCODE: $0000029F VOL: 0
+; 0000 00D7 UBRR0L=0x22;
+;PCODE: $000002A0 VOL: 0
+;PCODE: $000002A1 VOL: 0
+; 0000 00D8 }
+;PCODE: $000002A2 VOL: 0
+;PCODE: $000002A3 VOL: 0
+;
+;
+;void single_step(void)
+; 0000 00DC {
+;PCODE: $000002A4 VOL: 0
+;PCODE: $000002A5 VOL: 0
+; 0000 00DD while(c25_wait==0){};
+;PCODE: $000002A6 VOL: 0
+;PCODE: $000002A7 VOL: 0
+;PCODE: $000002A8 VOL: 0
+;PCODE: $000002A9 VOL: 0
+;PCODE: $000002AA VOL: 0
+; 0000 00DE c25_wait=0;
+;PCODE: $000002AB VOL: 0
+; 0000 00DF EIFR=(1<<INTF3); // сбрасываем флаг прерывания
+;PCODE: $000002AC VOL: 0
+;PCODE: $000002AD VOL: 0
+; 0000 00E0 EIMSK|=(1<<INT3); // включаем прерывание
+;PCODE: $000002AE VOL: 0
+;PCODE: $000002AF VOL: 0
+; 0000 00E1 PORTB.3=1;
+;PCODE: $000002B0 VOL: 0
+;PCODE: $000002B1 VOL: 0
+; 0000 00E2 PORTB.1=1; // поднимаем STATE_CTRL и позволяем процу сделать шаг
+;PCODE: $000002B2 VOL: 0
+;PCODE: $000002B3 VOL: 0
+; 0000 00E3 }
+;PCODE: $000002B4 VOL: 0
+;PCODE: $000002B5 VOL: 0
+;
+;
+;void dumped_step(void)
+; 0000 00E7 {
+;PCODE: $000002B6 VOL: 0
+;PCODE: $000002B7 VOL: 0
+; 0000 00E8 if(c25_run==1)
+;PCODE: $000002B8 VOL: 0
+;PCODE: $000002B9 VOL: 0
+;PCODE: $000002BA VOL: 0
+; 0000 00E9     {
+; 0000 00EA     c25_wait=0;
+;PCODE: $000002BB VOL: 0
+; 0000 00EB     c25_run=0;
+;PCODE: $000002BC VOL: 0
+; 0000 00EC     c25_write=0;
+;PCODE: $000002BD VOL: 0
+; 0000 00ED     };
+;PCODE: $000002BE VOL: 0
+; 0000 00EE while(c25_wait==0){};
+;PCODE: $000002BF VOL: 0
+;PCODE: $000002C0 VOL: 0
+;PCODE: $000002C1 VOL: 0
+;PCODE: $000002C2 VOL: 0
+;PCODE: $000002C3 VOL: 0
+; 0000 00EF c25_dump=1;
+;PCODE: $000002C4 VOL: 0
+;PCODE: $000002C5 VOL: 0
+; 0000 00F0 PORTB.3=0;
+;PCODE: $000002C6 VOL: 0
+;PCODE: $000002C7 VOL: 0
+; 0000 00F1 single_step();
+;PCODE: $000002C8 VOL: 0
+; 0000 00F2 single_step();
+;PCODE: $000002C9 VOL: 0
+; 0000 00F3 }
+;PCODE: $000002CA VOL: 0
+;PCODE: $000002CB VOL: 0
+;
+;
+;void c25_reset(void)
+; 0000 00F7 {
+;PCODE: $000002CC VOL: 0
+;PCODE: $000002CD VOL: 0
+; 0000 00F8 int i;
+; 0000 00F9 PORTB.2=0;
+;PCODE: $000002CE VOL: 0
+;PCODE: $000002CF VOL: 0
+;	i -> R16,R17
+;PCODE: $000002D0 VOL: 0
+;PCODE: $000002D1 VOL: 0
+; 0000 00FA c25_cycle=0;
+;PCODE: $000002D2 VOL: 0
+;PCODE: $000002D3 VOL: 0
+; 0000 00FB printf("\x1b[2J");
+;PCODE: $000002D4 VOL: 0
+;PCODE: $000002D5 VOL: 0
+;PCODE: $000002D6 VOL: 0
+;PCODE: $000002D7 VOL: 0
+;PCODE: $000002D8 VOL: 0
+;PCODE: $000002D9 VOL: 0
+;PCODE: $000002DA VOL: 0
+; 0000 00FC printf("\x1b[H");
+;PCODE: $000002DB VOL: 0
+;PCODE: $000002DC VOL: 0
+;PCODE: $000002DD VOL: 0
+;PCODE: $000002DE VOL: 0
+;PCODE: $000002DF VOL: 0
+;PCODE: $000002E0 VOL: 0
+;PCODE: $000002E1 VOL: 0
+; 0000 00FD printf("RAM content (first 256 words):\xa\xd\xa\xd");
+;PCODE: $000002E2 VOL: 0
+;PCODE: $000002E3 VOL: 0
+;PCODE: $000002E4 VOL: 0
+;PCODE: $000002E5 VOL: 0
+;PCODE: $000002E6 VOL: 0
+;PCODE: $000002E7 VOL: 0
+;PCODE: $000002E8 VOL: 0
+; 0000 00FE for (i=0; i<256; ++i)
+;PCODE: $000002E9 VOL: 0
+;PCODE: $000002EA VOL: 0
+;PCODE: $000002EB VOL: 0
+;PCODE: $000002EC VOL: 0
+;PCODE: $000002ED VOL: 0
+;PCODE: $000002EE VOL: 0
+;PCODE: $000002EF VOL: 0
+;PCODE: $000002F0 VOL: 0
+;PCODE: $000002F1 VOL: 0
+; 0000 00FF     {
+; 0000 0100     if(ram_segment[i]==0)
+;PCODE: $000002F2 VOL: 0
+;PCODE: $000002F3 VOL: 0
+;PCODE: $000002F4 VOL: 0
+;PCODE: $000002F5 VOL: 0
+;PCODE: $000002F6 VOL: 0
+;PCODE: $000002F7 VOL: 0
+;PCODE: $000002F8 VOL: 0
+; 0000 0101         {
+; 0000 0102         printf("%04X ", ram_segment[i]);
+;PCODE: $000002F9 VOL: 0
+;PCODE: $000002FA VOL: 0
+;PCODE: $000002FB VOL: 0
+;PCODE: $000002FC VOL: 0
+;PCODE: $000002FD VOL: 0
+;PCODE: $000002FE VOL: 0
+;PCODE: $000002FF VOL: 0
+;PCODE: $00000300 VOL: 0
+;PCODE: $00000301 VOL: 0
+;PCODE: $00000302 VOL: 0
+;PCODE: $00000303 VOL: 0
+;PCODE: $00000304 VOL: 0
+;PCODE: $00000305 VOL: 0
+;PCODE: $00000306 VOL: 0
+; 0000 0103         }
+; 0000 0104     else
+;PCODE: $00000307 VOL: 0
+;PCODE: $00000308 VOL: 0
+; 0000 0105         {
+; 0000 0106         printf("\x1b[32;40m%04X\x1b[0m ", ram_segment[i]);
+;PCODE: $00000309 VOL: 0
+;PCODE: $0000030A VOL: 0
+;PCODE: $0000030B VOL: 0
+;PCODE: $0000030C VOL: 0
+;PCODE: $0000030D VOL: 0
+;PCODE: $0000030E VOL: 0
+;PCODE: $0000030F VOL: 0
+;PCODE: $00000310 VOL: 0
+;PCODE: $00000311 VOL: 0
+;PCODE: $00000312 VOL: 0
+;PCODE: $00000313 VOL: 0
+;PCODE: $00000314 VOL: 0
+;PCODE: $00000315 VOL: 0
+;PCODE: $00000316 VOL: 0
+; 0000 0107         };
+;PCODE: $00000317 VOL: 0
+; 0000 0108     if((i&0x000F)==0x0F) printf("\xa\xd");
+;PCODE: $00000318 VOL: 0
+;PCODE: $00000319 VOL: 0
+;PCODE: $0000031A VOL: 0
+;PCODE: $0000031B VOL: 0
+;PCODE: $0000031C VOL: 0
+;PCODE: $0000031D VOL: 0
+;PCODE: $0000031E VOL: 0
+;PCODE: $0000031F VOL: 0
+;PCODE: $00000320 VOL: 0
+;PCODE: $00000321 VOL: 0
+;PCODE: $00000322 VOL: 0
+; 0000 0109     };
+;PCODE: $00000323 VOL: 0
+;PCODE: $00000324 VOL: 0
+;PCODE: $00000325 VOL: 0
+;PCODE: $00000326 VOL: 0
+;PCODE: $00000327 VOL: 0
+;PCODE: $00000328 VOL: 0
+; 0000 010A printf("\x1b[31;40mtms320c25 start after reset\x1b[0m\xa\xd");
+;PCODE: $00000329 VOL: 0
+;PCODE: $0000032A VOL: 0
+;PCODE: $0000032B VOL: 0
+;PCODE: $0000032C VOL: 0
+;PCODE: $0000032D VOL: 0
+;PCODE: $0000032E VOL: 0
+;PCODE: $0000032F VOL: 0
+; 0000 010B PORTB.2=1;
+;PCODE: $00000330 VOL: 0
+;PCODE: $00000331 VOL: 0
+; 0000 010C getchar();
+;PCODE: $00000332 VOL: 0
+; 0000 010D printf("\x1b[2J");
+;PCODE: $00000333 VOL: 0
+;PCODE: $00000334 VOL: 0
+;PCODE: $00000335 VOL: 0
+;PCODE: $00000336 VOL: 0
+;PCODE: $00000337 VOL: 0
+;PCODE: $00000338 VOL: 0
+;PCODE: $00000339 VOL: 0
+; 0000 010E printf("\x1b[H");
+;PCODE: $0000033A VOL: 0
+;PCODE: $0000033B VOL: 0
+;PCODE: $0000033C VOL: 0
+;PCODE: $0000033D VOL: 0
+;PCODE: $0000033E VOL: 0
+;PCODE: $0000033F VOL: 0
+;PCODE: $00000340 VOL: 0
+; 0000 010F }
+;PCODE: $00000341 VOL: 0
+;PCODE: $00000342 VOL: 0
+;PCODE: $00000343 VOL: 0
+;
+;
+;void main(void)
+; 0000 0113 {
+;PCODE: $00000344 VOL: 0
+; 0000 0114 // Declare your local variables here
+; 0000 0115 int i;
+; 0000 0116 char comm;
+; 0000 0117 char run=0;
+; 0000 0118 char dump=1;
+; 0000 0119 // Crystal Oscillator division factor: 1
+; 0000 011A #pragma optsize-
+; 0000 011B CLKPR=(1<<CLKPCE);
+;	i -> R16,R17
+;	comm -> R19
+;	run -> R18
+;	dump -> R21
+;PCODE: $00000345 VOL: 0
+;PCODE: $00000346 VOL: 0
+;PCODE: $00000347 VOL: 0
+;PCODE: $00000348 VOL: 0
+;PCODE: $00000349 VOL: 0
+;PCODE: $0000034A VOL: 0
+; 0000 011C CLKPR=(0<<CLKPCE) | (0<<CLKPS3) | (0<<CLKPS2) | (0<<CLKPS1) | (0<<CLKPS0);
+;PCODE: $0000034B VOL: 0
+;PCODE: $0000034C VOL: 0
+; 0000 011D #ifdef _OPTIMIZE_SIZE_
+; 0000 011E #pragma optsize+
+; 0000 011F #endif
+; 0000 0120 
+; 0000 0121 // заполняем оперативу НОПами
+; 0000 0122 //for(i=0; i<256; ++i) ram_segment[i]=0x5500;
+; 0000 0123 // копируем прошивку
+; 0000 0124 for(i=0; i<(sizeof(rawData)/2); ++i) ram_segment[i]=((int)rawData[i<<1]<<8)|(int)rawData[(i<<1)+1];
+;PCODE: $0000034D VOL: 0
+;PCODE: $0000034E VOL: 0
+;PCODE: $0000034F VOL: 0
+;PCODE: $00000350 VOL: 0
+;PCODE: $00000351 VOL: 0
+;PCODE: $00000352 VOL: 0
+;PCODE: $00000353 VOL: 0
+;PCODE: $00000354 VOL: 0
+;PCODE: $00000355 VOL: 0
+;PCODE: $00000356 VOL: 0
+;PCODE: $00000357 VOL: 0
+;PCODE: $00000358 VOL: 0
+;PCODE: $00000359 VOL: 0
+;PCODE: $0000035A VOL: 0
+;PCODE: $0000035B VOL: 0
+;PCODE: $0000035C VOL: 0
+;PCODE: $0000035D VOL: 0
+;PCODE: $0000035E VOL: 0
+;PCODE: $0000035F VOL: 0
+;PCODE: $00000360 VOL: 0
+;PCODE: $00000361 VOL: 0
+;PCODE: $00000362 VOL: 0
+;PCODE: $00000363 VOL: 0
+;PCODE: $00000364 VOL: 0
+;PCODE: $00000365 VOL: 0
+;PCODE: $00000366 VOL: 0
+;PCODE: $00000367 VOL: 0
+;PCODE: $00000368 VOL: 0
+;PCODE: $00000369 VOL: 0
+;PCODE: $0000036A VOL: 0
+;PCODE: $0000036B VOL: 0
+;PCODE: $0000036C VOL: 0
+;PCODE: $0000036D VOL: 0
+;PCODE: $0000036E VOL: 0
+; 0000 0128 bus_init();
+;PCODE: $0000036F VOL: 0
+; 0000 0129 // выходы на контроль:
+; 0000 012A // PB0 - направление шины, 0-читаем что выдаёт проц, 1 - даём данные процу
+; 0000 012B // PB1 - STATE_CTRL
+; 0000 012C // PB2 - RST
+; 0000 012D // PB3 - INT2
+; 0000 012E // Входы контроля состояния:
+; 0000 012F // PL7 - R/~W
+; 0000 0130 // PL6 - ~PS
+; 0000 0131 // PL5 - ~IS
+; 0000 0132 // PL4 - ~DS
+; 0000 0133 #asm("sei")
+;PCODE: $00000370 VOL: 0
+	sei
+;PCODE: $00000371 VOL: 0
+; 0000 0134 getchar();
+;PCODE: $00000372 VOL: 0
+; 0000 0135 c25_dump=1;
+;PCODE: $00000373 VOL: 0
+;PCODE: $00000374 VOL: 0
+; 0000 0136 c25_swap=1;
+;PCODE: $00000375 VOL: 0
+;PCODE: $00000376 VOL: 0
+; 0000 0137 c25_reset();
+;PCODE: $00000377 VOL: 0
+; 0000 0138 
+; 0000 0139 
+; 0000 013A while (1)
+;PCODE: $00000378 VOL: 0
+; 0000 013B     {
+; 0000 013C     if(PINL&0x80) printf("\x1b[7;0Hrd %04X on addr %04X\xa\xd", c25_datrd, c25_addr);
+;PCODE: $00000379 VOL: 0
+;PCODE: $0000037A VOL: 0
+;PCODE: $0000037B VOL: 0
+;PCODE: $0000037C VOL: 0
+;PCODE: $0000037D VOL: 0
+;PCODE: $0000037E VOL: 0
+;PCODE: $0000037F VOL: 0
+;PCODE: $00000380 VOL: 0
+;PCODE: $00000381 VOL: 0
+;PCODE: $00000382 VOL: 0
+;PCODE: $00000383 VOL: 0
+;PCODE: $00000384 VOL: 0
+;PCODE: $00000385 VOL: 0
+;PCODE: $00000386 VOL: 0
+;PCODE: $00000387 VOL: 0
+;PCODE: $00000388 VOL: 0
+; 0000 013D     if(c25_write)
+;PCODE: $00000389 VOL: 0
+;PCODE: $0000038A VOL: 0
+;PCODE: $0000038B VOL: 0
+; 0000 013E         {
+; 0000 013F         printf("\x1b[31;40mwr %04X on addr %04X\x1b[0m\xa\xd", c25_wrdat, c25_wradd);
+;PCODE: $0000038C VOL: 0
+;PCODE: $0000038D VOL: 0
+;PCODE: $0000038E VOL: 0
+;PCODE: $0000038F VOL: 0
+;PCODE: $00000390 VOL: 0
+;PCODE: $00000391 VOL: 0
+;PCODE: $00000392 VOL: 0
+;PCODE: $00000393 VOL: 0
+;PCODE: $00000394 VOL: 0
+;PCODE: $00000395 VOL: 0
+;PCODE: $00000396 VOL: 0
+;PCODE: $00000397 VOL: 0
+;PCODE: $00000398 VOL: 0
+; 0000 0140         c25_write=0;
+;PCODE: $00000399 VOL: 0
+; 0000 0141         }
+; 0000 0142     else printf("\x1b[2K%c%c", 0x0A, 0x0D);
+;PCODE: $0000039A VOL: 0
+;PCODE: $0000039B VOL: 0
+;PCODE: $0000039C VOL: 0
+;PCODE: $0000039D VOL: 0
+;PCODE: $0000039E VOL: 0
+;PCODE: $0000039F VOL: 0
+;PCODE: $000003A0 VOL: 0
+;PCODE: $000003A1 VOL: 0
+;PCODE: $000003A2 VOL: 0
+;PCODE: $000003A3 VOL: 0
+;PCODE: $000003A4 VOL: 0
+;PCODE: $000003A5 VOL: 0
+;PCODE: $000003A6 VOL: 0
+; 0000 0143     printf("\x1b[10;0HCycle: %013ld stack content:\xa\xd", c25_cycle);
+;PCODE: $000003A7 VOL: 0
+;PCODE: $000003A8 VOL: 0
+;PCODE: $000003A9 VOL: 0
+;PCODE: $000003AA VOL: 0
+;PCODE: $000003AB VOL: 0
+;PCODE: $000003AC VOL: 0
+;PCODE: $000003AD VOL: 0
+;PCODE: $000003AE VOL: 0
+;PCODE: $000003AF VOL: 0
+;PCODE: $000003B0 VOL: 0
+; 0000 0144     for (i=0x07F0; i<0x0800; ++i)
+;PCODE: $000003B1 VOL: 0
+;PCODE: $000003B2 VOL: 0
+;PCODE: $000003B3 VOL: 0
+;PCODE: $000003B4 VOL: 0
+;PCODE: $000003B5 VOL: 0
+;PCODE: $000003B6 VOL: 0
+;PCODE: $000003B7 VOL: 0
+;PCODE: $000003B8 VOL: 0
+;PCODE: $000003B9 VOL: 0
+; 0000 0145         {
+; 0000 0146         if(i==c25_dump_data[3])
+;PCODE: $000003BA VOL: 0
+;PCODE: $000003BB VOL: 0
+;PCODE: $000003BC VOL: 0
+;PCODE: $000003BD VOL: 0
+; 0000 0147             {
+; 0000 0148             printf("\x1b[32;40m[%04X]\x1b[0m", ram_segment[i]);
+;PCODE: $000003BE VOL: 0
+;PCODE: $000003BF VOL: 0
+;PCODE: $000003C0 VOL: 0
+;PCODE: $000003C1 VOL: 0
+;PCODE: $000003C2 VOL: 0
+;PCODE: $000003C3 VOL: 0
+;PCODE: $000003C4 VOL: 0
+;PCODE: $000003C5 VOL: 0
+;PCODE: $000003C6 VOL: 0
+;PCODE: $000003C7 VOL: 0
+;PCODE: $000003C8 VOL: 0
+;PCODE: $000003C9 VOL: 0
+;PCODE: $000003CA VOL: 0
+;PCODE: $000003CB VOL: 0
+; 0000 0149             }
+; 0000 014A         else
+;PCODE: $000003CC VOL: 0
+;PCODE: $000003CD VOL: 0
+; 0000 014B             {
+; 0000 014C             printf(" %04X ", ram_segment[i]);
+;PCODE: $000003CE VOL: 0
+;PCODE: $000003CF VOL: 0
+;PCODE: $000003D0 VOL: 0
+;PCODE: $000003D1 VOL: 0
+;PCODE: $000003D2 VOL: 0
+;PCODE: $000003D3 VOL: 0
+;PCODE: $000003D4 VOL: 0
+;PCODE: $000003D5 VOL: 0
+;PCODE: $000003D6 VOL: 0
+;PCODE: $000003D7 VOL: 0
+;PCODE: $000003D8 VOL: 0
+;PCODE: $000003D9 VOL: 0
+;PCODE: $000003DA VOL: 0
+;PCODE: $000003DB VOL: 0
+; 0000 014D             };
+;PCODE: $000003DC VOL: 0
+; 0000 014E         if((i&0x0007)==0x07) printf("\xa\xd");
+;PCODE: $000003DD VOL: 0
+;PCODE: $000003DE VOL: 0
+;PCODE: $000003DF VOL: 0
+;PCODE: $000003E0 VOL: 0
+;PCODE: $000003E1 VOL: 0
+;PCODE: $000003E2 VOL: 0
+;PCODE: $000003E3 VOL: 0
+;PCODE: $000003E4 VOL: 0
+;PCODE: $000003E5 VOL: 0
+;PCODE: $000003E6 VOL: 0
+;PCODE: $000003E7 VOL: 0
+; 0000 014F         };
+;PCODE: $000003E8 VOL: 0
+;PCODE: $000003E9 VOL: 0
+;PCODE: $000003EA VOL: 0
+;PCODE: $000003EB VOL: 0
+;PCODE: $000003EC VOL: 0
+;PCODE: $000003ED VOL: 0
+; 0000 0150     printf("\nData seg content:\xa\xd");
+;PCODE: $000003EE VOL: 0
+;PCODE: $000003EF VOL: 0
+;PCODE: $000003F0 VOL: 0
+;PCODE: $000003F1 VOL: 0
+;PCODE: $000003F2 VOL: 0
+;PCODE: $000003F3 VOL: 0
+;PCODE: $000003F4 VOL: 0
+; 0000 0151     for (i=0x0700; i<0x0710; ++i)
+;PCODE: $000003F5 VOL: 0
+;PCODE: $000003F6 VOL: 0
+;PCODE: $000003F7 VOL: 0
+;PCODE: $000003F8 VOL: 0
+;PCODE: $000003F9 VOL: 0
+;PCODE: $000003FA VOL: 0
+;PCODE: $000003FB VOL: 0
+;PCODE: $000003FC VOL: 0
+;PCODE: $000003FD VOL: 0
+; 0000 0152         {
+; 0000 0153         printf(" %04X", ram_segment[i]);
+;PCODE: $000003FE VOL: 0
+;PCODE: $000003FF VOL: 0
+;PCODE: $00000400 VOL: 0
+;PCODE: $00000401 VOL: 0
+;PCODE: $00000402 VOL: 0
+;PCODE: $00000403 VOL: 0
+;PCODE: $00000404 VOL: 0
+;PCODE: $00000405 VOL: 0
+;PCODE: $00000406 VOL: 0
+;PCODE: $00000407 VOL: 0
+;PCODE: $00000408 VOL: 0
+;PCODE: $00000409 VOL: 0
+;PCODE: $0000040A VOL: 0
+;PCODE: $0000040B VOL: 0
+; 0000 0154         if((i&0x0007)==0x07) printf("\xa\xd");
+;PCODE: $0000040C VOL: 0
+;PCODE: $0000040D VOL: 0
+;PCODE: $0000040E VOL: 0
+;PCODE: $0000040F VOL: 0
+;PCODE: $00000410 VOL: 0
+;PCODE: $00000411 VOL: 0
+;PCODE: $00000412 VOL: 0
+;PCODE: $00000413 VOL: 0
+;PCODE: $00000414 VOL: 0
+;PCODE: $00000415 VOL: 0
+;PCODE: $00000416 VOL: 0
+; 0000 0155         };
+;PCODE: $00000417 VOL: 0
+;PCODE: $00000418 VOL: 0
+;PCODE: $00000419 VOL: 0
+;PCODE: $0000041A VOL: 0
+;PCODE: $0000041B VOL: 0
+;PCODE: $0000041C VOL: 0
+; 0000 0156     //printf("D=%d S=%d%c%c", c25_dump, c25_swap, 0x0A, 0x0D);
+; 0000 0157     if((UCSR0A&(1<<RXC0))==0 && run==1) comm=' ';
+;PCODE: $0000041D VOL: 0
+;PCODE: $0000041E VOL: 0
+;PCODE: $0000041F VOL: 0
+;PCODE: $00000420 VOL: 0
+;PCODE: $00000421 VOL: 0
+;PCODE: $00000422 VOL: 0
+;PCODE: $00000423 VOL: 0
+;PCODE: $00000424 VOL: 0
+;PCODE: $00000425 VOL: 0
+;PCODE: $00000426 VOL: 0
+;PCODE: $00000427 VOL: 0
+;PCODE: $00000428 VOL: 0
+; 0000 0158     else
+;PCODE: $00000429 VOL: 0
+;PCODE: $0000042A VOL: 0
+; 0000 0159         {
+; 0000 015A         run=0;
+;PCODE: $0000042B VOL: 0
+;PCODE: $0000042C VOL: 0
+; 0000 015B         comm=getchar();
+;PCODE: $0000042D VOL: 0
+;PCODE: $0000042E VOL: 0
+; 0000 015C         };
+;PCODE: $0000042F VOL: 0
+; 0000 015D     switch(comm)
+;PCODE: $00000430 VOL: 0
+;PCODE: $00000431 VOL: 0
+; 0000 015E         {
+; 0000 015F         case 0x01:
+;PCODE: $00000432 VOL: 0
+;PCODE: $00000433 VOL: 0
+; 0000 0160         if(kermit_receive())
+;PCODE: $00000434 VOL: 0
+;PCODE: $00000435 VOL: 0
+;PCODE: $00000436 VOL: 0
+; 0000 0161             {
+; 0000 0162             printf("%d bytes ram content received!!!\xa\xd", file_len);
+;PCODE: $00000437 VOL: 0
+;PCODE: $00000438 VOL: 0
+;PCODE: $00000439 VOL: 0
+;PCODE: $0000043A VOL: 0
+;PCODE: $0000043B VOL: 0
+;PCODE: $0000043C VOL: 0
+;PCODE: $0000043D VOL: 0
+;PCODE: $0000043E VOL: 0
+;PCODE: $0000043F VOL: 0
+;PCODE: $00000440 VOL: 0
+; 0000 0163             for(i=(file_len>>1); i<sizeof(ram_segment); ++i) ram_segment[i]=0x0;
+;PCODE: $00000441 VOL: 0
+;PCODE: $00000442 VOL: 0
+;PCODE: $00000443 VOL: 0
+;PCODE: $00000444 VOL: 0
+;PCODE: $00000445 VOL: 0
+;PCODE: $00000446 VOL: 0
+;PCODE: $00000447 VOL: 0
+;PCODE: $00000448 VOL: 0
+;PCODE: $00000449 VOL: 0
+;PCODE: $0000044A VOL: 0
+;PCODE: $0000044B VOL: 0
+;PCODE: $0000044C VOL: 0
+;PCODE: $0000044D VOL: 0
+;PCODE: $0000044E VOL: 0
+;PCODE: $0000044F VOL: 0
+;PCODE: $00000450 VOL: 0
+;PCODE: $00000451 VOL: 0
+;PCODE: $00000452 VOL: 0
+;PCODE: $00000453 VOL: 0
+;PCODE: $00000454 VOL: 0
+;PCODE: $00000455 VOL: 0
+; 0000 0164 getchar();
+;PCODE: $00000456 VOL: 0
+; 0000 0165             }
+; 0000 0166         else
+;PCODE: $00000457 VOL: 0
+;PCODE: $00000458 VOL: 0
+; 0000 0167             {
+; 0000 0168             printf("shit happens in file receive...\xa\xd");
+;PCODE: $00000459 VOL: 0
+;PCODE: $0000045A VOL: 0
+;PCODE: $0000045B VOL: 0
+;PCODE: $0000045C VOL: 0
+;PCODE: $0000045D VOL: 0
+;PCODE: $0000045E VOL: 0
+;PCODE: $0000045F VOL: 0
+; 0000 0169             getchar();
+;PCODE: $00000460 VOL: 0
+; 0000 016A             }
+;PCODE: $00000461 VOL: 0
+; 0000 016B         break;
+;PCODE: $00000462 VOL: 0
+; 0000 016C 
+; 0000 016D         case 'c':
+;PCODE: $00000463 VOL: 0
+;PCODE: $00000464 VOL: 0
+;PCODE: $00000465 VOL: 0
+; 0000 016E         c25_reset();
+;PCODE: $00000466 VOL: 0
+; 0000 016F         c25_dump=1;
+;PCODE: $00000467 VOL: 0
+;PCODE: $00000468 VOL: 0
+; 0000 0170         c25_swap=1;
+;PCODE: $00000469 VOL: 0
+;PCODE: $0000046A VOL: 0
+; 0000 0171         single_step();
+;PCODE: $0000046B VOL: 0
+; 0000 0172         break;
+;PCODE: $0000046C VOL: 0
+; 0000 0173 
+; 0000 0174         case 'd':
+;PCODE: $0000046D VOL: 0
+;PCODE: $0000046E VOL: 0
+;PCODE: $0000046F VOL: 0
+; 0000 0175         dump^=1;
+;PCODE: $00000470 VOL: 0
+;PCODE: $00000471 VOL: 0
+;PCODE: $00000472 VOL: 0
+; 0000 0176         printf("\x1b[2J");
+;PCODE: $00000473 VOL: 0
+;PCODE: $00000474 VOL: 0
+;PCODE: $00000475 VOL: 0
+;PCODE: $00000476 VOL: 0
+;PCODE: $00000477 VOL: 0
+;PCODE: $00000478 VOL: 0
+;PCODE: $00000479 VOL: 0
+; 0000 0177         printf("\x1b[H");
+;PCODE: $0000047A VOL: 0
+;PCODE: $0000047B VOL: 0
+;PCODE: $0000047C VOL: 0
+;PCODE: $0000047D VOL: 0
+;PCODE: $0000047E VOL: 0
+;PCODE: $0000047F VOL: 0
+;PCODE: $00000480 VOL: 0
+; 0000 0178         printf("dump mode now is ");
+;PCODE: $00000481 VOL: 0
+;PCODE: $00000482 VOL: 0
+;PCODE: $00000483 VOL: 0
+;PCODE: $00000484 VOL: 0
+;PCODE: $00000485 VOL: 0
+;PCODE: $00000486 VOL: 0
+;PCODE: $00000487 VOL: 0
+; 0000 0179         if(dump) printf("ON");
+;PCODE: $00000488 VOL: 0
+;PCODE: $00000489 VOL: 0
+;PCODE: $0000048A VOL: 0
+;PCODE: $0000048B VOL: 0
+;PCODE: $0000048C VOL: 0
+;PCODE: $0000048D VOL: 0
+;PCODE: $0000048E VOL: 0
+;PCODE: $0000048F VOL: 0
+;PCODE: $00000490 VOL: 0
+; 0000 017A         else  printf("OFF");
+;PCODE: $00000491 VOL: 0
+;PCODE: $00000492 VOL: 0
+;PCODE: $00000493 VOL: 0
+;PCODE: $00000494 VOL: 0
+;PCODE: $00000495 VOL: 0
+;PCODE: $00000496 VOL: 0
+;PCODE: $00000497 VOL: 0
+;PCODE: $00000498 VOL: 0
+;PCODE: $00000499 VOL: 0
+; 0000 017B         putchar(0x0A);
+;PCODE: $0000049A VOL: 0
+;PCODE: $0000049B VOL: 0
+;PCODE: $0000049C VOL: 0
+; 0000 017C         putchar(0x0D);
+;PCODE: $0000049D VOL: 0
+;PCODE: $0000049E VOL: 0
+; 0000 017D         break;
+;PCODE: $0000049F VOL: 0
+; 0000 017E 
+; 0000 017F         case 'r':
+;PCODE: $000004A0 VOL: 0
+;PCODE: $000004A1 VOL: 0
+;PCODE: $000004A2 VOL: 0
+; 0000 0180         printf("\x1b[2J");
+;PCODE: $000004A3 VOL: 0
+;PCODE: $000004A4 VOL: 0
+;PCODE: $000004A5 VOL: 0
+;PCODE: $000004A6 VOL: 0
+;PCODE: $000004A7 VOL: 0
+;PCODE: $000004A8 VOL: 0
+;PCODE: $000004A9 VOL: 0
+; 0000 0181         printf("\x1b[H");
+;PCODE: $000004AA VOL: 0
+;PCODE: $000004AB VOL: 0
+;PCODE: $000004AC VOL: 0
+;PCODE: $000004AD VOL: 0
+;PCODE: $000004AE VOL: 0
+;PCODE: $000004AF VOL: 0
+;PCODE: $000004B0 VOL: 0
+; 0000 0182         printf("Select run mode: DUMP registers (d) or FAST (anykey)");
+;PCODE: $000004B1 VOL: 0
+;PCODE: $000004B2 VOL: 0
+;PCODE: $000004B3 VOL: 0
+;PCODE: $000004B4 VOL: 0
+;PCODE: $000004B5 VOL: 0
+;PCODE: $000004B6 VOL: 0
+;PCODE: $000004B7 VOL: 0
+; 0000 0183         dump=(getchar()=='d' ? 1 : 0);
+;PCODE: $000004B8 VOL: 0
+;PCODE: $000004B9 VOL: 0
+;PCODE: $000004BA VOL: 0
+;PCODE: $000004BB VOL: 0
+;PCODE: $000004BC VOL: 0
+;PCODE: $000004BD VOL: 0
+;PCODE: $000004BE VOL: 0
+;PCODE: $000004BF VOL: 0
+;PCODE: $000004C0 VOL: 0
+;PCODE: $000004C1 VOL: 0
+; 0000 0184         if(dump)
+;PCODE: $000004C2 VOL: 0
+;PCODE: $000004C3 VOL: 0
+; 0000 0185             {
+; 0000 0186             printf("\x1b[2J");
+;PCODE: $000004C4 VOL: 0
+;PCODE: $000004C5 VOL: 0
+;PCODE: $000004C6 VOL: 0
+;PCODE: $000004C7 VOL: 0
+;PCODE: $000004C8 VOL: 0
+;PCODE: $000004C9 VOL: 0
+;PCODE: $000004CA VOL: 0
+; 0000 0187             printf("\x1b[H");
+;PCODE: $000004CB VOL: 0
+;PCODE: $000004CC VOL: 0
+;PCODE: $000004CD VOL: 0
+;PCODE: $000004CE VOL: 0
+;PCODE: $000004CF VOL: 0
+;PCODE: $000004D0 VOL: 0
+;PCODE: $000004D1 VOL: 0
+; 0000 0188             run=1;
+;PCODE: $000004D2 VOL: 0
+;PCODE: $000004D3 VOL: 0
+; 0000 0189             }
+; 0000 018A         else
+;PCODE: $000004D4 VOL: 0
+;PCODE: $000004D5 VOL: 0
+; 0000 018B             {
+; 0000 018C             c25_run=1;
+;PCODE: $000004D6 VOL: 0
+;PCODE: $000004D7 VOL: 0
+; 0000 018D             single_step();
+;PCODE: $000004D8 VOL: 0
+; 0000 018E             printf("\x1b[2J");
+;PCODE: $000004D9 VOL: 0
+;PCODE: $000004DA VOL: 0
+;PCODE: $000004DB VOL: 0
+;PCODE: $000004DC VOL: 0
+;PCODE: $000004DD VOL: 0
+;PCODE: $000004DE VOL: 0
+;PCODE: $000004DF VOL: 0
+; 0000 018F             printf("\x1b[H");
+;PCODE: $000004E0 VOL: 0
+;PCODE: $000004E1 VOL: 0
+;PCODE: $000004E2 VOL: 0
+;PCODE: $000004E3 VOL: 0
+;PCODE: $000004E4 VOL: 0
+;PCODE: $000004E5 VOL: 0
+;PCODE: $000004E6 VOL: 0
+; 0000 0190             printf("tms320c25 fast running mode, press any key to stop\xa\xd");
+;PCODE: $000004E7 VOL: 0
+;PCODE: $000004E8 VOL: 0
+;PCODE: $000004E9 VOL: 0
+;PCODE: $000004EA VOL: 0
+;PCODE: $000004EB VOL: 0
+;PCODE: $000004EC VOL: 0
+;PCODE: $000004ED VOL: 0
+; 0000 0191             while(c25_run) if(UCSR0A&(1<<RXC0))
+;PCODE: $000004EE VOL: 0
+;PCODE: $000004EF VOL: 0
+;PCODE: $000004F0 VOL: 0
+;PCODE: $000004F1 VOL: 0
+;PCODE: $000004F2 VOL: 0
+;PCODE: $000004F3 VOL: 0
+; 0000 0192                 {
+; 0000 0193                 getchar();
+;PCODE: $000004F4 VOL: 0
+; 0000 0194                 break;
+;PCODE: $000004F5 VOL: 0
+; 0000 0195                 };
+;PCODE: $000004F6 VOL: 0
+;PCODE: $000004F7 VOL: 0
+;PCODE: $000004F8 VOL: 0
+; 0000 0196             if(c25_break)
+;PCODE: $000004F9 VOL: 0
+;PCODE: $000004FA VOL: 0
+; 0000 0197                 {
+; 0000 0198                 printf("BREAK!!!");
+;PCODE: $000004FB VOL: 0
+;PCODE: $000004FC VOL: 0
+;PCODE: $000004FD VOL: 0
+;PCODE: $000004FE VOL: 0
+;PCODE: $000004FF VOL: 0
+;PCODE: $00000500 VOL: 0
+;PCODE: $00000501 VOL: 0
+; 0000 0199                 getchar();
+;PCODE: $00000502 VOL: 0
+; 0000 019A                 };
+;PCODE: $00000503 VOL: 0
+; 0000 019B             printf("\x1b[2J");
+;PCODE: $00000504 VOL: 0
+;PCODE: $00000505 VOL: 0
+;PCODE: $00000506 VOL: 0
+;PCODE: $00000507 VOL: 0
+;PCODE: $00000508 VOL: 0
+;PCODE: $00000509 VOL: 0
+;PCODE: $0000050A VOL: 0
+; 0000 019C             printf("\x1b[H");
+;PCODE: $0000050B VOL: 0
+;PCODE: $0000050C VOL: 0
+;PCODE: $0000050D VOL: 0
+;PCODE: $0000050E VOL: 0
+;PCODE: $0000050F VOL: 0
+;PCODE: $00000510 VOL: 0
+;PCODE: $00000511 VOL: 0
+; 0000 019D             dump=1;
+;PCODE: $00000512 VOL: 0
+;PCODE: $00000513 VOL: 0
+; 0000 019E             };
+;PCODE: $00000514 VOL: 0
+; 0000 019F 
+; 0000 01A0         default:
+;PCODE: $00000515 VOL: 0
+; 0000 01A1         if(dump)
+;PCODE: $00000516 VOL: 0
+;PCODE: $00000517 VOL: 0
+; 0000 01A2             {
+; 0000 01A3             printf("\x1b[H");
+;PCODE: $00000518 VOL: 0
+;PCODE: $00000519 VOL: 0
+;PCODE: $0000051A VOL: 0
+;PCODE: $0000051B VOL: 0
+;PCODE: $0000051C VOL: 0
+;PCODE: $0000051D VOL: 0
+;PCODE: $0000051E VOL: 0
+; 0000 01A4             dumped_step();
+;PCODE: $0000051F VOL: 0
+; 0000 01A5             }
+; 0000 01A6         else single_step();
+;PCODE: $00000520 VOL: 0
+;PCODE: $00000521 VOL: 0
+;PCODE: $00000522 VOL: 0
+; 0000 01A7         break;
+;PCODE: $00000523 VOL: 0
+;PCODE: $00000524 VOL: 0
+; 0000 01A8         };
+;PCODE: $00000525 VOL: 0
+; 0000 01A9     }
+;PCODE: $00000526 VOL: 0
+;PCODE: $00000527 VOL: 0
+; 0000 01AA }
+;PCODE: $00000528 VOL: 0
+;PCODE: $00000529 VOL: 0
+;PCODE: $0000052A VOL: 0
